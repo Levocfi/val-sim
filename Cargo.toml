@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/valsim-domain",
+    "crates/valsim-ingest",
+    "crates/valsim-sim",
+    "crates/valsim-analytics",
+    "crates/valsim-battlepass",
+    "crates/valsim-cache",
+    "crates/valsim-wasm",
+    "crates/valsim-cli",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+authors = ["val-sim contributors"]
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+
+[workspace.dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+rayon = "1.10"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+tempfile = "3.19"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+wasm-bindgen = "=0.2.131"
+web-time = "1.1"
+valsim-domain = { path = "crates/valsim-domain" }
+valsim-ingest = { path = "crates/valsim-ingest" }
+valsim-sim = { path = "crates/valsim-sim" }
+valsim-analytics = { path = "crates/valsim-analytics" }
+valsim-battlepass = { path = "crates/valsim-battlepass" }
+valsim-cache = { path = "crates/valsim-cache" }

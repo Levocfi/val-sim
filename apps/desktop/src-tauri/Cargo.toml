@@ -1,0 +1,26 @@
+[package]
+name = "valsim-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+valsim-analytics.workspace = true
+valsim-battlepass.workspace = true
+valsim-cache.workspace = true
+valsim-domain.workspace = true
+valsim-ingest.workspace = true
+valsim-sim.workspace = true

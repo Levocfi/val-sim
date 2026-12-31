@@ -1,0 +1,17 @@
+[package]
+name = "valsim-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+valsim-cache.workspace = true
+valsim-domain.workspace = true
+valsim-ingest.workspace = true
+valsim-sim.workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "valsim-cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["parallel"]
+parallel = ["valsim-sim/parallel", "valsim-analytics/parallel"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+valsim-analytics = { workspace = true, default-features = false }
+valsim-battlepass.workspace = true
+valsim-domain.workspace = true
+valsim-sim = { workspace = true, default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+chrono = { version = "0.4", default-features = false, features = ["wasmbind", "clock", "std", "serde"] }
+
+[dev-dependencies]
+tempfile.workspace = true
